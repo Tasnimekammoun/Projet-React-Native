@@ -1,113 +1,62 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# CookNote
 
-# Getting Started
+Application mobile de gestion de recettes de cuisine, de liste de courses et de journal culinaire.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Type de projet
 
-## Step 1: Start Metro
+- **Framework** : React Native CLI (`0.89.1`) — sans Expo
+- **Langage** : TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`)
+- **Plateforme cible** : Android (et iOS)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Navigation
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+L'application s'articule autour de deux flux principaux (voir `src/navigation/types.ts`) :
+
+- **Authentification (`AuthStack`)** :
+  - `Login` : Connexion locale
+  - `Register` : Inscription locale
+- **Application principale (`MainTabs` + `RootStack`)** :
+  - `Recipes` : Catalogue et recherche de recettes
+  - `ShoppingList` : Liste de courses générée depuis les recettes
+  - `Journal` : Journal culinaire (notes, photos, commentaires)
+  - `Profile` : Profil utilisateur et thème clair/sombre
+  - `RecipeDetail` : Détail d'une recette avec ajustement des portions
+  - `RecipeForm` : Création ou édition d'une recette
+  - `DesignSystemTest` : Écran de vérification du design system
+
+## Installation
+
+### Prérequis
+
+- Node.js `>= 22.11.0`
+- JDK 17+ et Android SDK (`platform-tools` dans le `PATH`)
+- Un émulateur Android ou un téléphone physique avec le débogage USB activé
+
+### Étapes
 
 ```sh
-# Using npm
+npm install
+```
+
+## Lancement
+
+1. Démarrer le serveur Metro :
+
+```sh
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+2. Dans un second terminal, compiler et lancer sur Android :
 
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+npx react-native run-android
 ```
 
-### iOS
+## Captures
 
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
+_À compléter avec les captures d'écran de l'application._
 
-```sh
-# Using npm
-npm run ios
+## Répartition
 
-# OR using Yarn
-yarn ios
-```
-
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
-
-```sh
-npx react-native spm update
-```
-
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
-
-```sh
-npx react-native spm add --deintegrate
-```
-
-#### Using CocoaPods instead
-
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
-
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
-
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- **Étudiante A (Tasnime Kammoun)** : Initialisation du projet (`A1`, `A2`, `A3`), types (`C1`), design system (`B1`–`B6`), utilitaires (`C7`), catalogue JSON (`C2`).
+- **Amina** : Configuration Git (`A5`, `A6`, `A7`), persistance MMKV / repositories / store (`D1`+), authentification et navigation (`E1`–`E5`).

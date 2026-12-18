@@ -1,0 +1,602 @@
+[
+  {
+    "id": "r-001",
+    "title": "Salade César au poulet grillé",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=800",
+    "ingredients": [
+      { "name": "Laitue romaine", "quantity": 1, "unit": "pièce" },
+      { "name": "Blanc de poulet", "quantity": 200, "unit": "g" },
+      { "name": "Parmesan râpé", "quantity": 40, "unit": "g" },
+      { "name": "Croûtons", "quantity": 50, "unit": "g" },
+      { "name": "Sauce César", "quantity": 3, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Assaisonner le blanc de poulet avec du sel et du poivre, puis le griller à la poêle 8 minutes.",
+      "Laver, essorer et couper la laitue romaine en morceaux.",
+      "Mélanger la laitue avec la sauce César, les croûtons et le parmesan.",
+      "Trancher le poulet chaud, le disposer sur la salade et servir aussitôt."
+    ]
+  },
+  {
+    "id": "r-002",
+    "title": "Bruschetta tomates basilic",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=800",
+    "ingredients": [
+      { "name": "Pain de campagne", "quantity": 4, "unit": "tranches" },
+      { "name": "Tomates mûres", "quantity": 3, "unit": "pièces" },
+      { "name": "Basilic frais", "quantity": 10, "unit": "feuilles" },
+      { "name": "Gousse d'ail", "quantity": 1, "unit": "pièce" },
+      { "name": "Huile d'olive", "quantity": 2, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Couper les tomates en petits dés et les mélanger avec le basilic ciselé, l'huile d'olive, le sel et le poivre.",
+      "Griller les tranches de pain au four pendant 5 minutes.",
+      "Frotter le pain chaud avec la gousse d'ail coupée en deux.",
+      "Garnir généreusement avec les tomates et servir immédiatement."
+    ]
+  },
+  {
+    "id": "r-003",
+    "title": "Velouté de potimarron",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 35,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=800",
+    "ingredients": [
+      { "name": "Potimarron", "quantity": 800, "unit": "g" },
+      { "name": "Oignon jaune", "quantity": 1, "unit": "pièce" },
+      { "name": "Bouillon de légumes", "quantity": 750, "unit": "ml" },
+      { "name": "Crème fraîche", "quantity": 100, "unit": "ml" }
+    ],
+    "steps": [
+      "Laver le potimarron, retirer les graines et le couper en cubes.",
+      "Faire revenir l'oignon émincé dans une casserole avec un filet d'huile.",
+      "Ajouter le potimarron et le bouillon, puis laisser mijoter 25 minutes à couvert.",
+      "Mixer finement avec la crème fraîche, rectifier l'assaisonnement et servir chaud."
+    ]
+  },
+  {
+    "id": "r-004",
+    "title": "Tartare de saumon à l'avocat",
+    "category": "entree",
+    "difficulty": "moyen",
+    "durationMin": 25,
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800",
+    "ingredients": [
+      { "name": "Saumon frais", "quantity": 250, "unit": "g" },
+      { "name": "Avocat mûr", "quantity": 1, "unit": "pièce" },
+      { "name": "Citron vert", "quantity": 1, "unit": "pièce" },
+      { "name": "Ciboulette", "quantity": 10, "unit": "g" }
+    ],
+    "steps": [
+      "Couper le saumon et l'avocat en petits dés réguliers.",
+      "Arroser l'avocat de jus de citron vert pour éviter qu'il ne noircisse.",
+      "Mélanger délicatement le saumon, l'avocat, la ciboulette ciselée et un filet d'huile d'olive.",
+      "Dresser à l'emporte-pièce et servir bien frais."
+    ]
+  },
+  {
+    "id": "r-005",
+    "title": "Quiche lorraine",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 45,
+    "servings": 6,
+    "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800",
+    "ingredients": [
+      { "name": "Pâte brisée", "quantity": 1, "unit": "rouleau" },
+      { "name": "Lardons fumés", "quantity": 200, "unit": "g" },
+      { "name": "Œufs", "quantity": 3, "unit": "pièces" },
+      { "name": "Crème fraîche", "quantity": 200, "unit": "ml" },
+      { "name": "Lait", "quantity": 100, "unit": "ml" }
+    ],
+    "steps": [
+      "Foncer un moule à tarte avec la pâte brisée et piquer le fond.",
+      "Faire dorer les lardons à la poêle sans matière grasse, puis les répartir sur la pâte.",
+      "Battre les œufs avec la crème, le lait, du poivre et une pincée de muscade.",
+      "Verser l'appareil sur les lardons et enfourner 35 minutes à 180 °C."
+    ]
+  },
+  {
+    "id": "r-006",
+    "title": "Gaspacho andalou",
+    "category": "entree",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+    "ingredients": [
+      { "name": "Tomates bien mûres", "quantity": 600, "unit": "g" },
+      { "name": "Concombre", "quantity": 1, "unit": "pièce" },
+      { "name": "Poivron rouge", "quantity": 1, "unit": "pièce" },
+      { "name": "Huile d'olive", "quantity": 3, "unit": "c. à soupe" },
+      { "name": "Vinaigre de xérès", "quantity": 2, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Couper les tomates, le concombre pelé et le poivron épépiné en morceaux.",
+      "Mixer tous les légumes avec l'huile d'olive, le vinaigre et du sel jusqu'à obtenir une texture lisse.",
+      "Réserver au réfrigérateur au moins 2 heures et servir glacé."
+    ]
+  },
+  {
+    "id": "r-007",
+    "title": "Pâtes carbonara traditionnelles",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800",
+    "ingredients": [
+      { "name": "Spaghetti", "quantity": 250, "unit": "g" },
+      { "name": "Guanciale ou lardons", "quantity": 150, "unit": "g" },
+      { "name": "Jaunes d'œufs", "quantity": 3, "unit": "pièces" },
+      { "name": "Pecorino râpé", "quantity": 60, "unit": "g" }
+    ],
+    "steps": [
+      "Cuire les spaghetti al dente dans une grande casserole d'eau bouillante salée.",
+      "Faire dorer les lardons à la poêle.",
+      "Mélanger les jaunes d'œufs avec le pecorino et beaucoup de poivre noir.",
+      "Égoutter les pâtes en gardant un peu d'eau de cuisson, puis mélanger hors du feu avec les lardons et la sauce."
+    ]
+  },
+  {
+    "id": "r-008",
+    "title": "Poulet tikka masala",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 45,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800",
+    "ingredients": [
+      { "name": "Filets de poulet", "quantity": 600, "unit": "g" },
+      { "name": "Tomates concassées", "quantity": 400, "unit": "g" },
+      { "name": "Yaourt nature", "quantity": 150, "unit": "g" },
+      { "name": "Garam masala", "quantity": 2, "unit": "c. à soupe" },
+      { "name": "Crème liquide", "quantity": 100, "unit": "ml" }
+    ],
+    "steps": [
+      "Faire mariner les dés de poulet dans le yaourt et la moitié des épices pendant 20 minutes.",
+      "Saisir le poulet dans une poêle chaude jusqu'à coloration.",
+      "Ajouter les tomates concassées et le reste des épices, puis mijoter 15 minutes.",
+      "Incorporer la crème liquide en fin de cuisson et servir avec du riz basmati."
+    ]
+  },
+  {
+    "id": "r-009",
+    "title": "Risotto aux champignons",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 35,
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800",
+    "ingredients": [
+      { "name": "Riz Arborio", "quantity": 200, "unit": "g" },
+      { "name": "Champignons de Paris", "quantity": 250, "unit": "g" },
+      { "name": "Bouillon de volaille", "quantity": 700, "unit": "ml" },
+      { "name": "Parmesan", "quantity": 50, "unit": "g" },
+      { "name": "Beurre", "quantity": 30, "unit": "g" }
+    ],
+    "steps": [
+      "Faire revenir les champignons émincés dans du beurre, puis réserver.",
+      "Nacrer le riz 2 minutes à feu moyen, puis ajouter le bouillon chaud louche par louche pendant 18 minutes.",
+      "Hors du feu, incorporer les champignons, le parmesan et une noisette de beurre."
+    ]
+  },
+  {
+    "id": "r-010",
+    "title": "Bœuf bourguignon",
+    "category": "plat",
+    "difficulty": "difficile",
+    "durationMin": 150,
+    "servings": 6,
+    "image": "https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=800",
+    "ingredients": [
+      { "name": "Bœuf à braiser", "quantity": 1000, "unit": "g" },
+      { "name": "Carottes", "quantity": 3, "unit": "pièces" },
+      { "name": "Vin rouge", "quantity": 500, "unit": "ml" },
+      { "name": "Oignons", "quantity": 2, "unit": "pièces" },
+      { "name": "Lardons", "quantity": 150, "unit": "g" }
+    ],
+    "steps": [
+      "Faire dorer les morceaux de bœuf dans une cocotte, puis ajouter les lardons, les oignons et les carottes.",
+      "Saupoudrer d'une cuillère de farine, mouiller avec le vin rouge et un peu d'eau.",
+      "Couvrir et laisser mijoter à feu très doux pendant 2 heures.",
+      "Rectifier l'assaisonnement et servir bien chaud."
+    ]
+  },
+  {
+    "id": "r-011",
+    "title": "Saumon rôti aux légumes de saison",
+    "category": "plat",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800",
+    "ingredients": [
+      { "name": "Pavés de saumon", "quantity": 2, "unit": "pièces" },
+      { "name": "Courgette", "quantity": 1, "unit": "pièce" },
+      { "name": "Tomates cerises", "quantity": 150, "unit": "g" },
+      { "name": "Citron", "quantity": 1, "unit": "pièce" }
+    ],
+    "steps": [
+      "Disposer les rondelles de courgette et les tomates cerises dans un plat allant au four.",
+      "Déposer les pavés de saumon par-dessus, arroser d'huile d'olive et de jus de citron.",
+      "Enfourner 20 minutes à 190 °C et servir chaud."
+    ]
+  },
+  {
+    "id": "r-012",
+    "title": "Lasagnes à la bolognaise",
+    "category": "plat",
+    "difficulty": "moyen",
+    "durationMin": 65,
+    "servings": 6,
+    "image": "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=800",
+    "ingredients": [
+      { "name": "Feuilles de lasagnes", "quantity": 12, "unit": "pièces" },
+      { "name": "Viande hachée", "quantity": 500, "unit": "g" },
+      { "name": "Coulis de tomate", "quantity": 600, "unit": "g" },
+      { "name": "Béchamel", "quantity": 400, "unit": "ml" },
+      { "name": "Mozzarella râpée", "quantity": 150, "unit": "g" }
+    ],
+    "steps": [
+      "Faire revenir la viande hachée puis ajouter le coulis de tomate et laisser mijoter 20 minutes.",
+      "Alterner dans un plat des couches de sauce bolognaise, feuilles de lasagnes et béchamel.",
+      "Parsemer de mozzarella râpée et cuire 35 minutes à 180 °C."
+    ]
+  },
+  {
+    "id": "r-013",
+    "title": "Fondant au chocolat",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800",
+    "ingredients": [
+      { "name": "Chocolat noir", "quantity": 200, "unit": "g" },
+      { "name": "Beurre", "quantity": 100, "unit": "g" },
+      { "name": "Œufs", "quantity": 3, "unit": "pièces" },
+      { "name": "Sucre", "quantity": 80, "unit": "g" },
+      { "name": "Farine", "quantity": 50, "unit": "g" }
+    ],
+    "steps": [
+      "Faire fondre le chocolat avec le beurre au bain-marie.",
+      "Fouetter les œufs avec le sucre, incorporer le chocolat fondu puis la farine.",
+      "Verser dans des ramequins beurrés et cuire 10 minutes à 200 °C."
+    ]
+  },
+  {
+    "id": "r-014",
+    "title": "Tiramisu classique",
+    "category": "dessert",
+    "difficulty": "moyen",
+    "durationMin": 30,
+    "servings": 6,
+    "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800",
+    "ingredients": [
+      { "name": "Mascarpone", "quantity": 250, "unit": "g" },
+      { "name": "Biscuits à la cuillère", "quantity": 24, "unit": "pièces" },
+      { "name": "Œufs", "quantity": 3, "unit": "pièces" },
+      { "name": "Sucre", "quantity": 80, "unit": "g" },
+      { "name": "Café fort", "quantity": 200, "unit": "ml" }
+    ],
+    "steps": [
+      "Fouetter les jaunes d'œufs avec le sucre et le mascarpone, puis incorporer les blancs montés en neige.",
+      "Tremper rapidement les biscuits dans le café froid et alterner biscuits et crème dans un plat.",
+      "Réserver au réfrigérateur au moins 4 heures et saupoudrer de cacao avant de servir."
+    ]
+  },
+  {
+    "id": "r-015",
+    "title": "Tarte aux pommes rustique",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 50,
+    "servings": 6,
+    "image": "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?w=800",
+    "ingredients": [
+      { "name": "Pâte brisée", "quantity": 1, "unit": "rouleau" },
+      { "name": "Pommes Golden", "quantity": 4, "unit": "pièces" },
+      { "name": "Sucre roux", "quantity": 40, "unit": "g" },
+      { "name": "Beurre", "quantity": 20, "unit": "g" }
+    ],
+    "steps": [
+      "Étaler la pâte dans un moule et piquer le fond avec une fourchette.",
+      "Disposer les pommes épluchées et tranchées en rosace.",
+      "Parsemer de sucre roux et de noisettes de beurre, puis enfourner 35 minutes à 180 °C."
+    ]
+  },
+  {
+    "id": "r-016",
+    "title": "Mille-feuille à la vanille",
+    "category": "dessert",
+    "difficulty": "difficile",
+    "durationMin": 75,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800",
+    "ingredients": [
+      { "name": "Pâte feuilletée", "quantity": 2, "unit": "rouleaux" },
+      { "name": "Lait entier", "quantity": 500, "unit": "ml" },
+      { "name": "Gousse de vanille", "quantity": 1, "unit": "pièce" },
+      { "name": "Jaunes d'œufs", "quantity": 4, "unit": "pièces" }
+    ],
+    "steps": [
+      "Cuire les rectangles de pâte feuilletée entre deux plaques pour garder un feuilletage plat.",
+      "Préparer une crème pâtissière à la vanille et la laisser refroidir complètement.",
+      "Monter le mille-feuille en alternant pâte et crème juste avant de servir."
+    ]
+  },
+  {
+    "id": "r-017",
+    "title": "Crème brûlée à la vanille",
+    "category": "dessert",
+    "difficulty": "moyen",
+    "durationMin": 55,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=800",
+    "ingredients": [
+      { "name": "Crème liquide entière", "quantity": 500, "unit": "ml" },
+      { "name": "Jaunes d'œufs", "quantity": 5, "unit": "pièces" },
+      { "name": "Sucre", "quantity": 80, "unit": "g" },
+      { "name": "Gousse de vanille", "quantity": 1, "unit": "pièce" }
+    ],
+    "steps": [
+      "Faire infuser la vanille dans la crème chaude.",
+      "Fouetter les jaunes avec le sucre, verser la crème tiède et répartir dans des ramequins.",
+      "Cuire 40 minutes à 100 °C au bain-marie, laisser refroidir puis caraméliser au sucre roux."
+    ]
+  },
+  {
+    "id": "r-018",
+    "title": "Mousse au chocolat noir",
+    "category": "dessert",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?w=800",
+    "ingredients": [
+      { "name": "Chocolat noir pâtissier", "quantity": 200, "unit": "g" },
+      { "name": "Œufs", "quantity": 4, "unit": "pièces" },
+      { "name": "Sel", "quantity": 1, "unit": "pincée" }
+    ],
+    "steps": [
+      "Faire fondre le chocolat au bain-marie et incorporer les jaunes d'œufs hors du feu.",
+      "Monter les blancs en neige ferme avec une pincée de sel.",
+      "Incorporer délicatement les blancs au chocolat et réfrigérer 3 heures."
+    ]
+  },
+  {
+    "id": "r-019",
+    "title": "Pancakes moelleux",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 20,
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800",
+    "ingredients": [
+      { "name": "Farine", "quantity": 150, "unit": "g" },
+      { "name": "Lait", "quantity": 200, "unit": "ml" },
+      { "name": "Œuf", "quantity": 1, "unit": "pièce" },
+      { "name": "Levure chimique", "quantity": 1, "unit": "sachet" }
+    ],
+    "steps": [
+      "Mélanger la farine, la levure, l'œuf et le lait jusqu'à obtenir une pâte lisse.",
+      "Cuire de petites louches de pâte dans une poêle chaude 2 minutes par face."
+    ]
+  },
+  {
+    "id": "r-020",
+    "title": "Porridge aux fruits rouges",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 1,
+    "image": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=800",
+    "ingredients": [
+      { "name": "Flocons d'avoine", "quantity": 60, "unit": "g" },
+      { "name": "Lait végétal", "quantity": 250, "unit": "ml" },
+      { "name": "Fruits rouges", "quantity": 80, "unit": "g" },
+      { "name": "Miel", "quantity": 1, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Faire chauffer les flocons d'avoine avec le lait pendant 5 minutes en remuant.",
+      "Verser dans un bol, garnir avec les fruits rouges et un filet de miel."
+    ]
+  },
+  {
+    "id": "r-021",
+    "title": "Avocado toast et œuf poché",
+    "category": "petit-dejeuner",
+    "difficulty": "moyen",
+    "durationMin": 15,
+    "servings": 1,
+    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800",
+    "ingredients": [
+      { "name": "Pain complet", "quantity": 2, "unit": "tranches" },
+      { "name": "Avocat", "quantity": 1, "unit": "pièce" },
+      { "name": "Œufs", "quantity": 2, "unit": "pièces" }
+    ],
+    "steps": [
+      "Griller les tranches de pain et écraser l'avocat dessus avec un peu de sel.",
+      "Pocher les œufs 3 minutes dans de l'eau frémissante et les déposer sur les toasts."
+    ]
+  },
+  {
+    "id": "r-022",
+    "title": "Granola maison aux amandes",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 30,
+    "servings": 6,
+    "image": "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=800",
+    "ingredients": [
+      { "name": "Flocons d'avoine", "quantity": 300, "unit": "g" },
+      { "name": "Amandes concassées", "quantity": 100, "unit": "g" },
+      { "name": "Sirop d'érable", "quantity": 80, "unit": "ml" }
+    ],
+    "steps": [
+      "Mélanger les flocons d'avoine, les amandes et le sirop d'érable sur une plaque.",
+      "Cuire 25 minutes à 160 °C en remuant à mi-cuisson, puis laisser refroidir."
+    ]
+  },
+  {
+    "id": "r-023",
+    "title": "Pain perdu à la cannelle",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=800",
+    "ingredients": [
+      { "name": "Tranches de brioche", "quantity": 4, "unit": "tranches" },
+      { "name": "Œufs", "quantity": 2, "unit": "pièces" },
+      { "name": "Lait", "quantity": 150, "unit": "ml" },
+      { "name": "Cannelle moulue", "quantity": 1, "unit": "c. à café" }
+    ],
+    "steps": [
+      "Battre les œufs avec le lait et la cannelle dans une assiette creuse.",
+      "Tremper les tranches de brioche et les faire dorer à la poêle dans une noisette de beurre."
+    ]
+  },
+  {
+    "id": "r-024",
+    "title": "Smoothie bowl mangue banane",
+    "category": "petit-dejeuner",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 1,
+    "image": "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=800",
+    "ingredients": [
+      { "name": "Mangue", "quantity": 150, "unit": "g" },
+      { "name": "Banane", "quantity": 1, "unit": "pièce" },
+      { "name": "Yaourt grec", "quantity": 100, "unit": "g" },
+      { "name": "Graines de chia", "quantity": 1, "unit": "c. à soupe" }
+    ],
+    "steps": [
+      "Mixer la mangue, la banane et le yaourt grec jusqu'à obtenir une crème épaisse.",
+      "Verser dans un bol et parsemer de graines de chia."
+    ]
+  },
+  {
+    "id": "r-025",
+    "title": "Houmous express",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=800",
+    "ingredients": [
+      { "name": "Pois chiches cuits", "quantity": 400, "unit": "g" },
+      { "name": "Tahini", "quantity": 2, "unit": "c. à soupe" },
+      { "name": "Jus de citron", "quantity": 30, "unit": "ml" }
+    ],
+    "steps": [
+      "Mettre les pois chiches égouttés, le tahini et le jus de citron dans un mixeur.",
+      "Mixer jusqu'à obtenir une texture lisse en ajoutant un peu d'eau si besoin."
+    ]
+  },
+  {
+    "id": "r-026",
+    "title": "Energy balls dattes et cacao",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 8,
+    "image": "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=800",
+    "ingredients": [
+      { "name": "Dattes dénoyautées", "quantity": 200, "unit": "g" },
+      { "name": "Noix de cajou", "quantity": 100, "unit": "g" },
+      { "name": "Cacao en poudre", "quantity": 20, "unit": "g" }
+    ],
+    "steps": [
+      "Mixer les dattes, les noix de cajou et le cacao jusqu'à obtenir une pâte homogène.",
+      "Former des petites boules avec les mains et réserver au frais 30 minutes."
+    ]
+  },
+  {
+    "id": "r-027",
+    "title": "Guacamole frais",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 10,
+    "servings": 4,
+    "image": "https://images.unsplash.com/photo-1541288097308-7b8e3f58c4c6?w=800",
+    "ingredients": [
+      { "name": "Avocats mûrs", "quantity": 2, "unit": "pièces" },
+      { "name": "Citron vert", "quantity": 1, "unit": "pièce" },
+      { "name": "Tomate", "quantity": 1, "unit": "pièce" }
+    ],
+    "steps": [
+      "Écraser la chair des avocats à la fourchette avec le jus de citron vert.",
+      "Incorporer la tomate coupée en petits dés et servir avec des chips de maïs."
+    ]
+  },
+  {
+    "id": "r-028",
+    "title": "Muffins aux myrtilles",
+    "category": "snack",
+    "difficulty": "moyen",
+    "durationMin": 30,
+    "servings": 6,
+    "image": "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=800",
+    "ingredients": [
+      { "name": "Farine", "quantity": 200, "unit": "g" },
+      { "name": "Myrtilles", "quantity": 150, "unit": "g" },
+      { "name": "Sucre", "quantity": 100, "unit": "g" },
+      { "name": "Lait", "quantity": 120, "unit": "ml" }
+    ],
+    "steps": [
+      "Mélanger les ingrédients secs puis incorporer le lait et les myrtilles sans trop travailler la pâte.",
+      "Répartir dans des moules à muffins et cuire 20 minutes à 180 °C."
+    ]
+  },
+  {
+    "id": "r-029",
+    "title": "Cookies aux pépites de chocolat",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 25,
+    "servings": 12,
+    "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800",
+    "ingredients": [
+      { "name": "Beurre mou", "quantity": 120, "unit": "g" },
+      { "name": "Cassonade", "quantity": 130, "unit": "g" },
+      { "name": "Farine", "quantity": 220, "unit": "g" },
+      { "name": "Pépites de chocolat", "quantity": 150, "unit": "g" }
+    ],
+    "steps": [
+      "Crémer le beurre avec la cassonade, ajouter l'œuf puis la farine et les pépites de chocolat.",
+      "Déposer des boules de pâte sur une plaque et cuire 11 minutes à 180 °C."
+    ]
+  },
+  {
+    "id": "r-030",
+    "title": "Croque-monsieur croustillant",
+    "category": "snack",
+    "difficulty": "facile",
+    "durationMin": 15,
+    "servings": 2,
+    "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800",
+    "ingredients": [
+      { "name": "Pain de mie", "quantity": 4, "unit": "tranches" },
+      { "name": "Jambon blanc", "quantity": 2, "unit": "tranches" },
+      { "name": "Emmental râpé", "quantity": 80, "unit": "g" },
+      { "name": "Beurre", "quantity": 20, "unit": "g" }
+    ],
+    "steps": [
+      "Garnir deux tranches de pain avec le jambon et une partie du fromage, puis refermer.",
+      "Beurrer l'extérieur, ajouter le reste de fromage dessus et dorer à la poêle ou au four."
+    ]
+  }
+]
