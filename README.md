@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CookNote
 
 Application mobile de gestion de recettes de cuisine, de liste de courses et de journal culinaire.
@@ -60,3 +61,6 @@ _À compléter avec les captures d'écran de l'application._
 
 - **Étudiante A (Tasnime Kammoun)** : Initialisation du projet (`A1`, `A2`, `A3`), types (`C1`), design system (`B1`–`B6`), utilitaires (`C7`), catalogue JSON (`C2`).
 - **Amina** : Configuration Git (`A5`, `A6`, `A7`), persistance MMKV / repositories / store (`D1`+), authentification et navigation (`E1`–`E5`).
+=======
+# Projet-React-Native
+>>>>>>> origin/tasnime
