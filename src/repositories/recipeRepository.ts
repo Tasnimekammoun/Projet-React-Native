@@ -1,6 +1,7 @@
 import type { Category, Recipe } from '@/types';
 import { matchesRecipeSearch } from '@/utils/searchRecipes';
 import rawRecipes from '../../assets/data/recipes.json';
+import { isRecipe } from '@/utils/guards';
 
 export class RecipeNotFoundError extends Error {
   public readonly recipeId: string;
@@ -12,7 +13,9 @@ export class RecipeNotFoundError extends Error {
   }
 }
 
-const catalog: Recipe[] = rawRecipes as Recipe[];
+const catalog: Recipe[] = Array.isArray(rawRecipes)
+  ? rawRecipes.filter(isRecipe)
+  : [];
 
 function simulateDelay(ms = 350): Promise<void> {
   return new Promise((resolve) => {
