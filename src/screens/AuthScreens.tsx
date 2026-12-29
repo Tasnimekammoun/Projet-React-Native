@@ -1,19 +1,34 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useShallow } from 'zustand/react/shallow';
 import { Button, Input, Text } from '@/components/atoms';
 import { AppLayout } from '@/components/templates';
 import type { AuthStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/store/authStore';
 import { useTheme } from '@/theme/ThemeContext';
-import { validateEmail, validatePassword } from '@/utils/validators';
+import {
+  validateEmail,
+  validateName,
+  validatePassword,
+  validatePasswordConfirmation,
+} from '@/utils/validators';
 
 type RegisterProps = NativeStackScreenProps<AuthStackParamList, 'Register'>;
 type LoginProps = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 
-export function RegisterScreen({ navigation }: RegisterProps): React.JSX.Element {
+export function RegisterScreen({
+  navigation,
+}: RegisterProps): React.JSX.Element {
   const { theme } = useTheme();
-  const { register, status, error } = useAuthStore();
+  const { register, status, error, clearError } = useAuthStore(
+    useShallow((state) => ({
+      register: state.register,
+      status: state.status,
+      error: state.error,
+      clearError: state.clearError,
+    })),
+  );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -22,14 +37,17 @@ export function RegisterScreen({ navigation }: RegisterProps): React.JSX.Element
 
   const handleRegister = async () => {
     const nextErrors: Record<string, string> = {};
-    if (!name.trim()) nextErrors.name = 'Le nom est obligatoire.';
-    if (!validateEmail(email)) nextErrors.email = 'Adresse email invalide.';
-    if (!validatePassword(password)) {
-      nextErrors.password = 'Le mot de passe doit contenir au moins 8 caracteres.';
-    }
-    if (password !== confirmation) {
-      nextErrors.confirmation = 'Les mots de passe ne correspondent pas.';
-    }
+    const nameError = validateName(name);
+    const emailError = validateEmail(email);
+    const passwordError = validatePassword(password);
+    const confirmationError = validatePasswordConfirmation(
+      password,
+      confirmation,
+    );
+    if (nameError) nextErrors.name = nameError;
+    if (emailError) nextErrors.email = emailError;
+    if (passwordError) nextErrors.password = passwordError;
+    if (confirmationError) nextErrors.confirmation = confirmationError;
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
     await register(name, email, password);
@@ -40,40 +58,58 @@ export function RegisterScreen({ navigation }: RegisterProps): React.JSX.Element
       <Text variant="title" style={{ marginBottom: theme.spacing.lg }}>
         Inscription
       </Text>
-      <Input label="Nom" value={name} onChangeText={setName} error={errors.name} />
-      <Input
-        label="Email"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        error={errors.email}
-      />
-      <Input
-        label="Mot de passe"
-        value={password}
-        onChangeText={setPassword}
-        isPassword
-        error={errors.password}
-      />
-      <Input
-        label="Confirmation"
-        value={confirmation}
-        onChangeText={setConfirmation}
-        isPassword
-        error={errors.confirmation}
-      />
-      {error ? <Text variant="caption" color="error">{error}</Text> : null}
-      <View style={{ marginTop: theme.spacing.md, gap: theme.spacing.sm }}>
+      <View style={{ gap: theme.spacing.sm }}>
+        <Input
+          label="Nom"
+          value={name}
+          onChangeText={setName}
+          error={errors.name}
+        />
+        <Input
+          label="Email"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          error={errors.email}
+        />
+        <Input
+          label="Mot de passe"
+          value={password}
+          onChangeText={setPassword}
+          isPassword
+          error={errors.password}
+        />
+        <Input
+          label="Confirmation"
+          value={confirmation}
+          onChangeText={setConfirmation}
+          isPassword
+          error={errors.confirmation}
+        />
+      </View>
+      {error ? (
+        <Text
+          variant="caption"
+          color="error"
+          style={{ marginTop: theme.spacing.sm }}
+        >
+          {error}
+        </Text>
+      ) : null}
+      <View style={{ marginTop: theme.spacing.lg, gap: theme.spacing.sm }}>
         <Button
-          title="Creer mon compte"
+          title="Créer mon compte"
           loading={status === 'loading'}
           onPress={handleRegister}
         />
         <Button
-          title="J'ai deja un compte"
+          title="J'ai déjà un compte"
           variant="secondary"
-          onPress={() => navigation.navigate('Login')}
+          onPress={() => {
+            clearError();
+            navigation.navigate('Login');
+          }}
         />
       </View>
     </AppLayout>
@@ -82,7 +118,14 @@ export function RegisterScreen({ navigation }: RegisterProps): React.JSX.Element
 
 export function LoginScreen({ navigation }: LoginProps): React.JSX.Element {
   const { theme } = useTheme();
-  const { login, status, error } = useAuthStore();
+  const { login, status, error, clearError } = useAuthStore(
+    useShallow((state) => ({
+      login: state.login,
+      status: state.status,
+      error: state.error,
+      clearError: state.clearError,
+    })),
+  );
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -95,34 +138,43 @@ export function LoginScreen({ navigation }: LoginProps): React.JSX.Element {
       <Text variant="title" style={{ marginBottom: theme.spacing.lg }}>
         Connexion
       </Text>
-      <Input
-        label="Email"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-      />
-      <Input
-        label="Mot de passe"
-        value={password}
-        onChangeText={setPassword}
-        isPassword
-      />
+      <View style={{ gap: theme.spacing.sm }}>
+        <Input
+          label="Email"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
+        <Input
+          label="Mot de passe"
+          value={password}
+          onChangeText={setPassword}
+          isPassword
+        />
+      </View>
       {error ? (
-        <Text variant="caption" color="error" style={{ marginTop: theme.spacing.sm }}>
+        <Text
+          variant="caption"
+          color="error"
+          style={{ marginTop: theme.spacing.sm }}
+        >
           {error}
         </Text>
       ) : null}
-      <View style={{ marginTop: theme.spacing.md, gap: theme.spacing.sm }}>
+      <View style={{ marginTop: theme.spacing.lg, gap: theme.spacing.sm }}>
         <Button
           title="Se connecter"
           loading={status === 'loading'}
           onPress={handleLogin}
         />
         <Button
-          title="Creer un compte"
+          title="Créer un compte"
           variant="secondary"
-          onPress={() => navigation.navigate('Register')}
+          onPress={() => {
+            clearError();
+            navigation.navigate('Register');
+          }}
         />
       </View>
     </AppLayout>

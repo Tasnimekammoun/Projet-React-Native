@@ -15,6 +15,7 @@ interface AuthState {
   register: (name: string, email: string, password: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
+  clearError: () => void;
   setHasHydrated: (hasHydrated: boolean) => void;
 }
 
@@ -76,6 +77,7 @@ export const useAuthStore = create<AuthState>()(
         set({ session: user, status: 'success', error: null });
       },
       logout: () => set({ session: null, status: 'idle', error: null }),
+      clearError: () => set({ error: null }),
     }),
     {
       name: 'cooknote-auth',

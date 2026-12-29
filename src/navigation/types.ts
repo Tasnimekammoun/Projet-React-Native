@@ -1,42 +1,44 @@
+import type { Category } from '@/types';
+
 export type AuthStackParamList = {
   Login: undefined;
   Register: undefined;
 };
 
-export type MainTabParamList = {
-  Recipes: undefined;
-  MyRecipes: undefined;
-  ShoppingList: undefined;
-  Journal: undefined;
-};
-
 export type DiscoverStackParamList = {
-  Discover: undefined;
-  Category: { category: Category };
+  DiscoverHome: undefined;
+  Category: { category: Category; title: string };
   RecipeDetail: { recipeId: string };
+  RecipeForm: { recipeId?: string };
 };
 
 export type MyRecipesStackParamList = {
-  MyRecipes: undefined;
+  MyRecipesHome: undefined;
+  RecipeForm: { recipeId?: string };
   RecipeDetail: { recipeId: string };
 };
 
 export type JournalStackParamList = {
   Journal: undefined;
-  NewEntry: { recipeId: string };
+  NewEntry: { recipeId?: string };
   EntryDetail: { entryId: string };
+};
+
+export type MainTabParamList = {
+  DiscoverTab: undefined;
+  MyRecipesTab: undefined;
+  ShoppingList: undefined;
+  Journal: undefined;
 };
 
 export type RootStackParamList = {
   Auth: undefined;
   MainTabs: undefined;
+  Profile: undefined;
   RecipeDetail: { recipeId: string };
   RecipeForm: { recipeId?: string };
-  JournalEntryForm: { recipeId: string; entryId?: string };
-  CameraCapture: { returnTo: 'RecipeForm' | 'JournalEntryForm' };
-  DesignSystemTest: undefined;
+  JournalEntryForm: { recipeId?: string; entryId?: string };
   JournalEntryDetail: { entryId: string };
-  Profile: undefined;
+  CameraCapture: { returnTo: 'RecipeForm' | 'JournalEntryForm' | 'RecipeDetail' };
+  DesignSystemTest: undefined;
 };
-import type { Category } from '@/types';
-
