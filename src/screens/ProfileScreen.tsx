@@ -6,6 +6,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/store/authStore';
 import { useFavoritesStore } from '@/store/favoritesStore';
 import { useRecipesStore } from '@/store/recipesStore';
+import { useJournalStore, selectAverageJournalRating } from '@/store/journalStore';
 import { useTheme } from '@/theme/ThemeContext';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Profile'>;
@@ -20,6 +21,9 @@ export function ProfileScreen(_props: Props): React.JSX.Element {
   const created = useRecipesStore((state) =>
     user ? state.personalByUser[user.id] ?? [] : [],
   );
+  const entries = useJournalStore((state) =>
+    user ? state.entriesByUser[user.id] ?? [] : [],
+  );
 
   return (
     <AppLayout scrollable padded>
@@ -33,6 +37,10 @@ export function ProfileScreen(_props: Props): React.JSX.Element {
       <View style={{ marginTop: theme.spacing.lg, gap: 8 }}>
         <Text variant="body">Favoris: {favorites.length}</Text>
         <Text variant="body">Recettes creees: {created.length}</Text>
+        <Text variant="body">Plats realises: {entries.length}</Text>
+        <Text variant="body">
+          Note moyenne carnet: {selectAverageJournalRating(entries).toFixed(1)} / 5
+        </Text>
       </View>
       <Button
         title={isDark ? 'Passer en theme clair' : 'Passer en theme sombre'}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Image, Modal, ScrollView, StyleSheet, View } from 'react-native';
 import { Badge, Button, Text } from '@/components/atoms';
 import { SearchBar } from '@/components/molecules';
@@ -9,9 +10,11 @@ import { useTheme } from '@/theme/ThemeContext';
 import type { Recipe } from '@/types';
 import { formatQuantity, scaleQuantity } from '@/utils/scaleQuantity';
 import { matchesRecipeSearch } from '@/utils/searchRecipes';
+import type { RootStackParamList } from '@/navigation/types';
 
 export function DesignSystemTestScreen(): React.JSX.Element {
-  const { isDark, toggleTheme, theme } = useTheme();
+  const { isDark, theme } = useTheme();
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -74,8 +77,8 @@ export function DesignSystemTestScreen(): React.JSX.Element {
       header={
         <Header
           title="CookNote"
-          profileLabel={isDark ? 'Clair' : 'Sombre'}
-          onProfilePress={toggleTheme}
+          profileLabel="Profil"
+          onProfilePress={() => navigation.navigate('Profile')}
         />
       }
     >
