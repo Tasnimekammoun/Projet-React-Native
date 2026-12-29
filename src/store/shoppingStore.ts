@@ -86,3 +86,20 @@ export const useShoppingStore = create<ShoppingState>()(
     },
   ),
 );
+
+export interface ShoppingCounts {
+  boughtCount: number;
+  totalCount: number;
+}
+
+export function selectShoppingCounts(items: ShoppingItem[]): ShoppingCounts {
+  const boughtCount = items.reduce(
+    (count, item) => (item.checked ? count + 1 : count),
+    0,
+  );
+  return {
+    boughtCount,
+    totalCount: items.length,
+  };
+}
+
