@@ -6,18 +6,28 @@ import { mmkvStorage } from './storage';
 
 interface JournalState {
   entriesByUser: Record<string, JournalEntry[]>;
+  pendingScannedRecipeId: string | null;
   hasHydrated: boolean;
+}
+
+interface JournalActions {
   addEntry: (entry: Omit<JournalEntry, 'id'>) => void;
   deleteEntry: (entryId: string) => void;
+  setPendingScannedRecipeId: (recipeId: string | null) => void;
   setHasHydrated: (hasHydrated: boolean) => void;
 }
 
-export const useJournalStore = create<JournalState>()(
+export type JournalStore = JournalState & JournalActions;
+
+export const useJournalStore = create<JournalStore>()(
   persist(
     (set, get) => ({
       entriesByUser: {},
+      pendingScannedRecipeId: null,
       hasHydrated: false,
       setHasHydrated: (hasHydrated) => set({ hasHydrated }),
+      setPendingScannedRecipeId: (recipeId) =>
+        set({ pendingScannedRecipeId: recipeId }),
       addEntry: (entry) => {
         const userId = useAuthStore.getState().session?.id;
         if (!userId) return;
@@ -28,10 +38,7 @@ export const useJournalStore = create<JournalState>()(
         set({
           entriesByUser: {
             ...get().entriesByUser,
-            [userId]: [
-              completeEntry,
-              ...(get().entriesByUser[userId] ?? []),
-            ],
+            [userId]: [completeEntry, ...(get().entriesByUser[userId] ?? [])],
           },
         });
       },
@@ -62,4 +69,16 @@ export const useJournalStore = create<JournalState>()(
 export function selectAverageJournalRating(entries: JournalEntry[]): number {
   if (entries.length === 0) return 0;
   return entries.reduce((sum, entry) => sum + entry.rating, 0) / entries.length;
+}
+
+export function formatJournalDate(isoDate: string): string {
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) {
+    return isoDate;
+  }
+  return parsed.toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 }

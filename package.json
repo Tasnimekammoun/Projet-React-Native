@@ -11,7 +11,6 @@
     "test": "jest"
   },
   "dependencies": {
-    "@mgcrea/vision-camera-barcode-scanner": "^0.12.3",
     "@react-native/new-app-screen": "0.89.1",
     "@react-navigation/bottom-tabs": "^7.24.0",
     "@react-navigation/native": "^7.5.5",
@@ -23,11 +22,12 @@
     "react-native-image-picker": "^8.3.0",
     "react-native-mmkv": "^4.3.2",
     "react-native-nitro-modules": "^0.35.9",
+    "react-native-qrcode-svg": "^6.3.60",
     "react-native-quick-crypto": "^1.1.12",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-screens": "^4.31.0",
+    "react-native-svg": "^15.16.2",
     "react-native-vision-camera": "^4.7.3",
-    "react-native-worklets-core": "^1.6.3",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
