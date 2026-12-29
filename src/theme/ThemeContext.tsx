@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { useColorScheme } from 'react-native';
 import { darkTheme, lightTheme, type Theme } from './index';
+import { appStorage } from '@/store/storage';
 
 type ThemeContextValue = {
   theme: Theme;
@@ -16,15 +17,15 @@ type ThemeContextValue = {
   toggleTheme: () => void;
 };
 
-let inMemoryThemePreference: boolean | null = null;
-
-// TODO: brancher sur store/storage.ts (MMKV) quand D1 est mergé
 function loadThemePreference(): boolean | null {
-  return inMemoryThemePreference;
+  const value = appStorage.getString('cooknote-theme');
+  return value === null || value === undefined
+    ? null
+    : value === 'dark';
 }
 
 function saveThemePreference(isDark: boolean): void {
-  inMemoryThemePreference = isDark;
+  appStorage.set('cooknote-theme', isDark ? 'dark' : 'light');
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);

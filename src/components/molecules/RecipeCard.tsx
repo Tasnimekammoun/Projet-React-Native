@@ -1,7 +1,8 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { Badge, Text, type BadgeVariant } from '@/components/atoms';
 import { useTheme } from '@/theme/ThemeContext';
-import type { Category, Difficulty, Recipe } from '@/types';
+import type { Difficulty, Recipe } from '@/types';
+import { CATEGORY_LABELS } from '@/utils/categories';
 
 export interface RecipeCardProps {
   recipe: Recipe;
@@ -14,19 +15,12 @@ const difficultyVariantMap: Record<Difficulty, BadgeVariant> = {
   difficile: 'error',
 };
 
-const categoryLabelMap: Record<Category, string> = {
-  entree: 'Entrée',
-  plat: 'Plat',
-  dessert: 'Dessert',
-  'petit-dejeuner': 'Petit-déjeuner',
-  snack: 'Snack',
-};
-
 export function RecipeCard({
   recipe,
   onPress,
 }: RecipeCardProps): React.JSX.Element {
   const { theme } = useTheme();
+  const hasImage = recipe.image.trim().length > 0;
 
   return (
     <Pressable
@@ -43,18 +37,33 @@ export function RecipeCard({
         },
       ]}
     >
-      <Image
-        source={{ uri: recipe.image }}
-        style={styles.image}
-        resizeMode="cover"
-      />
+      {hasImage ? (
+        <Image
+          source={{ uri: recipe.image }}
+          style={styles.image}
+          resizeMode="cover"
+        />
+      ) : (
+        <View
+          style={[
+            styles.image,
+            styles.placeholder,
+            { backgroundColor: theme.colors.surface },
+          ]}
+        >
+          <Text variant="title">🍽️</Text>
+          <Text variant="caption" color="textSecondary">
+            Sans photo
+          </Text>
+        </View>
+      )}
       <View style={{ padding: theme.spacing.md }}>
         <Text
           variant="caption"
           color="primary"
           style={[styles.category, { marginBottom: theme.spacing.xs }]}
         >
-          {categoryLabelMap[recipe.category]}
+          {CATEGORY_LABELS[recipe.category]}
         </Text>
         <Text variant="subtitle" numberOfLines={2}>
           {recipe.title}
@@ -87,6 +96,11 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: 175,
+  },
+  placeholder: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
   },
   category: {
     fontWeight: '700',
