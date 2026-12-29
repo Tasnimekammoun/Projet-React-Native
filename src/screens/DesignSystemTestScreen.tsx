@@ -1,54 +1,31 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigation, type NavigationProp } from '@react-navigation/native';
+import { useEffect, useMemo, useState } from 'react';
 import { Image, Modal, ScrollView, StyleSheet, View } from 'react-native';
 import { Badge, Button, Text } from '@/components/atoms';
 import { SearchBar } from '@/components/molecules';
 import { Header, RecipeList } from '@/components/organisms';
 import { AppLayout } from '@/components/templates';
-import { recipeRepository } from '@/repositories/recipeRepository';
+import { useRecipesStore } from '@/store/recipesStore';
 import { useTheme } from '@/theme/ThemeContext';
 import type { Recipe } from '@/types';
 import { formatQuantity, scaleQuantity } from '@/utils/scaleQuantity';
 import { matchesRecipeSearch } from '@/utils/searchRecipes';
-import type { RootStackParamList } from '@/navigation/types';
 
 export function DesignSystemTestScreen(): React.JSX.Element {
-  const { isDark, theme } = useTheme();
-  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { isDark, toggleTheme, theme } = useTheme();
+  const recipes = useRecipesStore((state) => state.catalog);
+  const status = useRecipesStore((state) => state.status);
+  const error = useRecipesStore((state) => state.error);
+  const loadRecipes = useRecipesStore((state) => state.loadRecipes);
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const [servings, setServings] = useState(2);
 
-  const loadRecipes = useCallback(async (isActive: () => boolean = () => true) => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await recipeRepository.getAll();
-      if (isActive()) {
-        setRecipes(data);
-      }
-    } catch {
-      if (isActive()) {
-        setError('Impossible de charger les recettes.');
-      }
-    } finally {
-      if (isActive()) {
-        setIsLoading(false);
-      }
-    }
-  }, []);
-
   useEffect(() => {
-    let mounted = true;
-    loadRecipes(() => mounted);
-    return () => {
-      mounted = false;
-    };
-  }, [loadRecipes]);
+    if (status === 'idle') {
+      loadRecipes();
+    }
+  }, [loadRecipes, status]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -77,14 +54,14 @@ export function DesignSystemTestScreen(): React.JSX.Element {
       header={
         <Header
           title="CookNote"
-          profileLabel="Profil"
-          onProfilePress={() => navigation.navigate('Profile')}
+          profileLabel={isDark ? 'Clair' : 'Sombre'}
+          onProfilePress={toggleTheme}
         />
       }
     >
       <RecipeList
         recipes={filteredRecipes}
-        isLoading={isLoading}
+        isLoading={status === 'loading'}
         error={error}
         onRetry={() => loadRecipes()}
         onRecipePress={handleOpenRecipe}

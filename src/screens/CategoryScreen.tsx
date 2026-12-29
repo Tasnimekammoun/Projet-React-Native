@@ -1,45 +1,79 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Text } from '@/components/atoms';
 import { RecipeList } from '@/components/organisms';
 import { AppLayout } from '@/components/templates';
 import type { DiscoverStackParamList } from '@/navigation/types';
-import { recipeRepository } from '@/repositories/recipeRepository';
+import { useRecipesStore } from '@/store/recipesStore';
 import type { Recipe } from '@/types';
 
 type Props = NativeStackScreenProps<DiscoverStackParamList, 'Category'>;
 
-export function CategoryScreen({ navigation, route }: Props): React.JSX.Element {
+export function CategoryScreen({
+  navigation,
+  route,
+}: Props): React.JSX.Element {
+  const { category, title } = route.params;
+  const getRecipesByCategory = useRecipesStore(
+    (state) => state.getRecipesByCategory,
+  );
   const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const load = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      setRecipes(await recipeRepository.getByCategory(route.params.category));
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : 'Chargement impossible.');
-    } finally {
-      setLoading(false);
-    }
-  };
+
+  const loadCategory = useCallback(
+    async (isActive: () => boolean = () => true) => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const data = await getRecipesByCategory(category);
+        if (isActive()) {
+          setRecipes(data);
+        }
+      } catch (err) {
+        if (isActive()) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : `Impossible de charger les recettes (${title}).`,
+          );
+        }
+      } finally {
+        if (isActive()) {
+          setIsLoading(false);
+        }
+      }
+    },
+    [category, getRecipesByCategory, title],
+  );
+
   useEffect(() => {
-    load();
-  }, [route.params.category]);
+    navigation.setOptions({ title });
+  }, [navigation, title]);
+
+  useEffect(() => {
+    let mounted = true;
+    loadCategory(() => mounted);
+    return () => {
+      mounted = false;
+    };
+  }, [loadCategory]);
+
+  const handleOpenRecipe = useCallback(
+    (recipe: Recipe) => {
+      navigation.navigate('RecipeDetail', { recipeId: recipe.id });
+    },
+    [navigation],
+  );
+
   return (
     <AppLayout padded={false}>
-      <Text variant="title" style={{ padding: 16 }}>
-        {route.params.category}
-      </Text>
       <RecipeList
         recipes={recipes}
-        isLoading={loading}
+        isLoading={isLoading}
         error={error}
-        onRetry={load}
-        onRecipePress={(recipe) =>
-          navigation.navigate('RecipeDetail', { recipeId: recipe.id })
-        }
+        onRetry={() => loadCategory()}
+        onRecipePress={handleOpenRecipe}
+        emptyMessage={`Aucune recette dans la catégorie « ${title} » pour le moment.`}
       />
     </AppLayout>
   );
