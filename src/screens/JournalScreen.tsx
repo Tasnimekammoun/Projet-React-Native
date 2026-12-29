@@ -1,8 +1,8 @@
 import { FlatList, Image, Pressable, StyleSheet, View } from 'react-native';
-import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Button, Text } from '@/components/atoms';
 import { AppLayout } from '@/components/templates';
-import type { MainTabParamList } from '@/navigation/types';
+import type { JournalStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/store/authStore';
 import {
   selectAverageJournalRating,
@@ -10,7 +10,7 @@ import {
 } from '@/store/journalStore';
 import { useTheme } from '@/theme/ThemeContext';
 
-type Props = BottomTabScreenProps<MainTabParamList, 'Journal'>;
+type Props = NativeStackScreenProps<JournalStackParamList, 'Journal'>;
 
 export function JournalScreen({ navigation }: Props): React.JSX.Element {
   const { theme } = useTheme();
@@ -30,11 +30,9 @@ export function JournalScreen({ navigation }: Props): React.JSX.Element {
         <Button
           title="Nouvelle entree"
           size="sm"
-          onPress={() => {
-            navigation
-              .getParent()
-              ?.navigate('JournalEntryForm', { recipeId: 'r-001' });
-          }}
+          onPress={() =>
+            navigation.navigate('NewEntry', { recipeId: 'r-001' })
+          }
         />
       </View>
       {entries.length === 0 ? (
@@ -54,7 +52,9 @@ export function JournalScreen({ navigation }: Props): React.JSX.Element {
                   borderColor: theme.colors.border,
                 },
               ]}
-              onPress={() => navigation.navigate('Recipes' as never)}
+              onPress={() =>
+                navigation.navigate('EntryDetail', { entryId: item.id })
+              }
             >
               {item.photoUri ? (
                 <Image source={{ uri: item.photoUri }} style={styles.photo} />

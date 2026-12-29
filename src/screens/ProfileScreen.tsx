@@ -1,14 +1,14 @@
-import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { View } from 'react-native';
 import { Button, Text } from '@/components/atoms';
 import { AppLayout } from '@/components/templates';
-import type { MainTabParamList } from '@/navigation/types';
+import type { RootStackParamList } from '@/navigation/types';
 import { useAuthStore } from '@/store/authStore';
 import { useFavoritesStore } from '@/store/favoritesStore';
 import { useRecipesStore } from '@/store/recipesStore';
 import { useTheme } from '@/theme/ThemeContext';
 
-type Props = BottomTabScreenProps<MainTabParamList, 'Profile'>;
+type Props = NativeStackScreenProps<RootStackParamList, 'Profile'>;
 
 export function ProfileScreen(_props: Props): React.JSX.Element {
   const { theme, isDark, toggleTheme } = useTheme();

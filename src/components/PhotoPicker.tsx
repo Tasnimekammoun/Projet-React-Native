@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
-import { Alert, Image, StyleSheet, View } from 'react-native';
+import { Alert, Image, Linking, StyleSheet, View } from 'react-native';
 import {
   launchCamera,
   launchImageLibrary,
   type Asset,
 } from 'react-native-image-picker';
 import RNFS from 'react-native-fs';
-import { useCameraPermission } from 'react-native-vision-camera';
+import { Camera } from 'react-native-vision-camera';
 import { Button, Text } from '@/components/atoms';
 import { useTheme } from '@/theme/ThemeContext';
 
@@ -30,7 +30,9 @@ export function PhotoPicker({
   label = 'Photo',
 }: PhotoPickerProps): React.JSX.Element {
   const { theme } = useTheme();
-  const { hasPermission, requestPermission } = useCameraPermission();
+  const [hasPermission, setHasPermission] = useState(
+    Camera.getCameraPermissionStatus() === 'granted',
+  );
   const [busy, setBusy] = useState(false);
 
   const saveAsset = useCallback(
@@ -54,21 +56,24 @@ export function PhotoPicker({
   );
 
   const openCamera = useCallback(async () => {
-    const granted = hasPermission || (await requestPermission());
+    const granted =
+      hasPermission ||
+      (await Camera.requestCameraPermission()) === 'granted';
     if (!granted) {
-      Alert.alert(
-        'Permission camera',
-        'Autorisez la camera dans les reglages pour prendre une photo.',
-      );
+      Alert.alert('Permission camera', 'Autorisez la camera dans les reglages.', [
+        { text: 'Annuler', style: 'cancel' },
+        { text: 'Reglages', onPress: () => Linking.openSettings() },
+      ]);
       return;
     }
+    setHasPermission(true);
     const result = await launchCamera({
       mediaType: 'photo',
       saveToPhotos: false,
       quality: 0.8,
     });
     await saveAsset(result.assets?.[0]);
-  }, [hasPermission, requestPermission, saveAsset]);
+  }, [hasPermission, saveAsset]);
 
   const openGallery = useCallback(async () => {
     const result = await launchImageLibrary({
